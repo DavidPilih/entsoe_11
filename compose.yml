@@ -1,0 +1,7 @@
+services:
+  app:
+    build: .
+    container_name: simulator
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8501:8501"

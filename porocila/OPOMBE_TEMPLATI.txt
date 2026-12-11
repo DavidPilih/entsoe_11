@@ -1,0 +1,39 @@
+
+=== Oznake slik [SLIKA_X] (13. 11. 2026) ===
+Slike, ki jih skripta zamenja z grafi iz simulacije, so označene z oznako
+[SLIKA_X] tik pred sliko (v istem odstavku ali v odstavku pred njo).
+Skripta zamenja prvo sliko za oznako, oznako pa izbriše iz dokumenta.
+Ime slikovne datoteke ni več pomembno, zato lahko template mirno shranjuješ v Wordu.
+
+Zahtevna analiza:
+  [SLIKA_PROFIL]                           profil porabe in proizvodnje SE
+  [SLIKA_OMREZNINA_TRENUTNO]               tabela omrežnine – trenutno stanje (moči + stroški)
+  [SLIKA_OMREZNINA_OPTIMIZACIJA_TRENUTNO]  optimizacija omrežnine – trenutno stanje
+  [SLIKA_DOGOVORJENE_MOCI]                 predlagane dogovorjene moči
+  [SLIKA_OMREZNINA_OPTIMIZACIJA_DINAMICNI] optimizacija omrežnine – dinamični (+ dogovorjene moči)
+  [SLIKA_OMREZNINA_SAMOOSKRBA]             tabela omrežnine – samooskrba
+  [SLIKA_BATERIJA]                         moč baterijskega hranilnika
+BHEE prihranki:
+  [SLIKA_PROFIL_MERILNEGA_MESTA]           izmerjeni profil merilnega mesta (A+ − A−)
+Na voljo še: [SLIKA_OMREZNINA_DINAMICNI], [SLIKA_OMREZNINA_OPTIMIZACIJA_SAMOOSKRBA].
+Če grafa ni, se namesto njega vstavi napis »Graf/tabela ni na voljo«.
+Odstranjena je bila tudi ena odvečna slika omrežnine, ki jo je skripta prej brisala ob vsakem zagonu.
+
+------------------------------------------------------------
+NOVA OPREMA: BLOKI, VRSTICE IN POLJA (13. 11. 2026)
+------------------------------------------------------------
+Bloki (vsaka oznaka v svojem odstavku, [START_X] ... [END_X]):
+  NOVA_SE        – prikaže se samo, če je v investiciji nova SE.
+  BREZ_NOVE_SE   – prikaže se samo, če nove SE ni (npr. samo dodatna BHEE).
+  NOVA_BHEE      – prikaže se samo, če je v investiciji nova/dodatna BHEE.
+  KONICA_VISJA   – prikaže se, če je najvišja 15-min moč po BHEE višja kot pred njo.
+Vrstice tabel (oznaka na začetku prve celice vrstice):
+  [VRSTICA_NOVA_SE], [VRSTICA_NOVA_BHEE] – vrstica se izbriše, če te opreme ni.
+Nova polja:
+  [OPIS_INVESTICIJE]             – npr. "dodatni baterijski hranilnik moči 100 kW in kapacitete 200 kWh (obstoječi 324 kW / 723 kWh, skupaj 424 kW / 923 kWh)".
+  [POVZETEK_KAZALNIKI]           – stavek o NPV, ki velja za dejanske rezultate (vsi / nekateri / noben model pozitiven).
+  [SUBVENCIJA_PROGRAM]           – izbrani program subvencije iz appa.
+  [PRIHRANKI_OPOMBA_INVESTICIJE] – BHEE prihranki: ali so v prihrankih upoštevane nove naprave.
+  [BHEE_INV_MOC_KW], [BHEE_INV_KAPACITETA_KWH], [BHEE_INV_KAPACITETA_KRATKO] – nova (dodatna) BHEE v tabeli investicije.
+Vračilne dobe: če se investicija v obdobju ne povrne, se izpiše "se ne povrne" (beseda " let" za poljem se samodejno odstrani).
+PRIBITEK_PRI_PREVZEMU in ODBITEK_PRI_ODDAJI imata enoto že v vrednosti (% ali €/MWh) – v templatu za poljem NE pišite " %".

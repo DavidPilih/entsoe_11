@@ -1,0 +1,31 @@
+TERME - OCENJENI PROFIL v0.1
+
+Datoteka HP_data_terme.csv ima isto strukturo kot gospodinjski HP_data.csv.
+35040 15-minutnih zapisov za 2025, enake casovne oznake kot izvirni HP_data.csv.
+Casovne oznake so brez casovnega pasu, po enaki konvenciji kot izvirna datoteka;
+posebna DST korekcija se ne dodaja. Uporabiti obstojeco poravnavo csv_loader.py.
+
+P_el(t) [kW] = nazivna toplotna moc [kWth] * faktor_kwel_na_kwth(t).
+E_el(t) [kWh] = P_el(t) * 0.25 h.
+NE deliti ponovno s COP.
+
+To je SINTETICNI OCENJENI scenarij, ne meritev ali standardni profil term.
+Ohranjene predpostavke prej predlaganega modela:
+COP = 4, povprecna toplotna obremenitev = 50 % nazivne moci.
+Letna elektricna energija = 1095 kWh na kWth nazivne moci.
+Pri 800 kWth: 876000 kWh/leto, povprecno 100 kWel.
+Oblika: celoletna osnova + zimski kosinusni dodatek + dnevno nihanje +/-5 %,
+dnevni vrh ob 14h. Ni merjenih konic, taktovanja ali dejanskega vremena.
+Sezonski orientir: https://www.mdpi.com/1996-1073/18/18/4939
+Razmerje letno/januarsko povprecje iz objavljenih agregatov:
+((278.5*3800.84)/8760)/(117600/744).
+Dnevno nihanje, faza kosinusa, COP in faktor obremenitve so predpostavke.
+
+COP ni odpravljen s tem zapisom, ampak je ze vkljucen v faktor.
+Gospodinjski profil ni spremenjen; njegovih 550 kWh/kWth ali konice 0.45 nismo kopirali.
+Ce je TC ze v merjeni osnovi, se ta profil ne pristeje ponovno.
+Ni validirano za konice omreznine ali izbiro BHEE.
+
+To NI integracija izbire Gospodinjstvo/Terme v aplikacijo.
+Datoteko shranite v Data/HP_data_terme.csv; NE prepisujte Data/HP_data.csv.
+Za varno integracijo vmesnika je potreben aktualni app.py.

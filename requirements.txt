@@ -1,0 +1,11 @@
+streamlit>=1.37
+pandas
+numpy
+scipy
+plotly
+matplotlib
+openpyxl
+Pillow
+pvlib
+numba
+python-docx

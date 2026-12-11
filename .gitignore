@@ -1,0 +1,38 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# --- Virtualna okolja ---
+.venv/
+venv/
+env/
+
+# --- IDE / sistem ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+
+# --- Streamlit skrivnosti ---
+.streamlit/secrets.toml
+
+# --- Logi ---
+Logs/
+*.log
+
+# --- Varnostne kopije ---
+_backup_*/
+*.bak
+
+# --- Arhivi (simulator.zip ima 435 MB, GitHub sprejme najvec 100 MB) ---
+*.zip
+
+# --- Generirana porocila in snapshoti ---
+porocila/izhod/
+porocila/snapshoti/
+*.pkl
